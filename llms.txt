@@ -1,0 +1,21 @@
+# Podcast Name Generator
+
+> Free podcast name generator that runs entirely in the browser. Enter a show topic, optionally add a keyword, pick a style, and get 18 name ideas with character counts; copy favorites or download a shortlist. No sign-up, nothing typed is sent to a server.
+
+## Generators
+- [Podcast Name Generator](https://yuanbao558.github.io/podcast-name-generator/): general generator with styles funny, professional, clever, true crime, business, comedy, tech, history and sports.
+- [Funny Podcast Name Generator](https://yuanbao558.github.io/podcast-name-generator/funny-podcast-name-generator.html): preset funny word banks, example names and naming tips.
+- [True Crime Podcast Name Generator](https://yuanbao558.github.io/podcast-name-generator/true-crime-podcast-name-generator.html): preset true crime word banks, example names and naming tips.
+- [Business Podcast Name Generator](https://yuanbao558.github.io/podcast-name-generator/business-podcast-name-generator.html): preset business word banks, example names and naming tips.
+- [Comedy Podcast Name Generator](https://yuanbao558.github.io/podcast-name-generator/comedy-podcast-name-generator.html): preset comedy word banks, example names and naming tips.
+- [Tech Podcast Name Generator](https://yuanbao558.github.io/podcast-name-generator/tech-podcast-name-generator.html): preset tech word banks, example names and naming tips.
+- [History Podcast Name Generator](https://yuanbao558.github.io/podcast-name-generator/history-podcast-name-generator.html): preset history word banks, example names and naming tips.
+- [Sports Podcast Name Generator](https://yuanbao558.github.io/podcast-name-generator/sports-podcast-name-generator.html): preset sports word banks, example names and naming tips.
+
+## Guides
+- [Podcast Name Ideas](https://yuanbao558.github.io/podcast-name-generator/podcast-name-ideas.html): 56 example names grouped by style, with how to adapt each pattern to your topic.
+- [How to Name a Podcast](https://yuanbao558.github.io/podcast-name-generator/how-to-name-a-podcast.html): the three tests (guessable, spellable, short), naming patterns, and four availability checks (directories, domain, handles, trademark).
+
+## Key facts
+- A good podcast name is guessable, spellable after hearing it once, and about 30 characters or fewer.
+- Generated names are not availability-checked; always search Apple Podcasts and Spotify, check the domain and handles, and run a trademark search before committing.

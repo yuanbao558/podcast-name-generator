@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yuanbao558.github.io/podcast-name-generator/sitemap.xml
