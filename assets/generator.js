@@ -63,3 +63,88 @@ function initGenerator(){
  renderFavs(); run();
 }
 document.addEventListener("DOMContentLoaded",initGenerator);
+
+/* Redesign layer (2026-12-29): segmented style picker + reveal motion.
+   Word banks and generation logic above are untouched. */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function buildSegmented(){
+    var select=document.querySelector("[data-generator] #style");
+    if(!select||select.dataset.segBuilt) return;
+    select.dataset.segBuilt="1";
+    var seg=document.createElement("div");
+    seg.className="seg"; seg.setAttribute("role","radiogroup");
+    seg.setAttribute("aria-label",select.getAttribute("aria-label")||"Name style");
+    var thumb=document.createElement("span"); thumb.className="seg-thumb"; seg.appendChild(thumb);
+    var buttons=[];
+    Array.prototype.forEach.call(select.options,function(opt){
+      var b=document.createElement("button");
+      b.type="button"; b.textContent=opt.textContent; b.dataset.value=opt.value;
+      b.setAttribute("role","radio");
+      b.addEventListener("click",function(){ choose(opt.value,true); });
+      seg.appendChild(b); buttons.push(b);
+    });
+    select.parentNode.insertBefore(seg,select.nextSibling);
+    select.classList.add("seg-native"); select.setAttribute("aria-hidden","true"); select.tabIndex=-1;
+    function move(){
+      var active=seg.querySelector('[aria-checked="true"]'); if(!active) return;
+      thumb.style.width=active.offsetWidth+"px";
+      thumb.style.transform="translateX("+active.offsetLeft+"px)";
+    }
+    function choose(value,focus){
+      select.value=value;
+      buttons.forEach(function(b){
+        var on=b.dataset.value===value;
+        b.setAttribute("aria-checked",on?"true":"false");
+        b.tabIndex=on?0:-1;
+        if(on&&focus) b.scrollIntoView({block:"nearest",inline:"nearest",behavior:reduce?"auto":"smooth"});
+      });
+      requestAnimationFrame(move);
+      select.dispatchEvent(new Event("change",{bubbles:true}));
+    }
+    seg.addEventListener("keydown",function(e){
+      var i=buttons.findIndex(function(b){return b.getAttribute("aria-checked")==="true";});
+      var j=null;
+      if(e.key==="ArrowRight"||e.key==="ArrowDown") j=Math.min(buttons.length-1,i+1);
+      if(e.key==="ArrowLeft"||e.key==="ArrowUp") j=Math.max(0,i-1);
+      if(e.key==="Home") j=0;
+      if(e.key==="End") j=buttons.length-1;
+      if(j!==null){ e.preventDefault(); choose(buttons[j].dataset.value,false); buttons[j].focus(); }
+    });
+    choose(select.value,false);
+    window.addEventListener("resize",move);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(move);
+    if(window.ResizeObserver) new ResizeObserver(move).observe(seg);
+  }
+  function reveal(){
+    if(reduce||!("IntersectionObserver" in window)) return;
+    var els=document.querySelectorAll("main h2,main h3,.tile,.tldr,main table");
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    },{rootMargin:"0px 0px -8% 0px"});
+    els.forEach(function(el,i){
+      if(el.closest&&el.closest(".card")) return;
+      el.classList.add("reveal");
+      if(el.classList.contains("tile")) el.style.transitionDelay=((i%4)*70)+"ms";
+      io.observe(el);
+    });
+    /* safety net: never leave content hidden */
+    setTimeout(function(){
+      document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
+        var r=el.getBoundingClientRect();
+        if(r.top<window.innerHeight) el.classList.add("in");
+      });
+    },2500);
+  }
+  function anchorFlash(){
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener("click",function(){
+        var t=document.querySelector(a.getAttribute("href"));
+        if(t&&!reduce){ setTimeout(function(){ t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); },450); }
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){ buildSegmented(); reveal(); anchorFlash(); });
+})();
