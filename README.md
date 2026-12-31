@@ -8,7 +8,7 @@ A free, browser-based podcast name generator. Enter your show topic, pick a styl
 
 - 18 name ideas per generation, with character counts
 - Styles: funny, professional, clever, true crime, business, comedy, tech, history, sports
-- Dedicated generator pages by podcast type (business, comedy, history, sports, tech, true crime)
+- Dedicated generator pages by podcast type (funny, business, comedy, history, sports, tech, true crime)
 - A podcast name ideas list and a guide on how to name a podcast
 - Copy / shortlist workflow for comparing candidates
 - Pure HTML/CSS/JS — no build step, no dependencies, no tracking of your inputs

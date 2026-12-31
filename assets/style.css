@@ -48,7 +48,7 @@ main a:hover{color:var(--coral)}
 .tldr p:last-child{margin-bottom:0}
 ul,ol{padding-left:22px}
 li{margin-bottom:6px}
-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:collapse;width:100%;background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+table{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-collapse:collapse;width:100%;background:var(--paper);border-radius:14px;box-shadow:0 1px 0 var(--line)}
 td,th{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
 th{background:#fdf0e4;font-size:14px;letter-spacing:.02em}
 tr:last-child td{border-bottom:0}
